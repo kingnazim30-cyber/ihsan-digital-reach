@@ -1,0 +1,350 @@
+/* Google Fonts - Must be first */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Islamic School Design System - Pondok Pengajian Ummatul Ihsan Theme */
+
+@layer base {
+  :root {
+    /* Primary - Deep Emerald Green */
+    --primary: 152 80% 22%;
+    --primary-foreground: 45 100% 97%;
+    
+    /* Secondary - Warm Gold */
+    --secondary: 43 74% 52%;
+    --secondary-foreground: 152 80% 12%;
+    
+    /* Background - Cream/White */
+    --background: 40 20% 98%;
+    --foreground: 152 30% 15%;
+    
+    /* Card - White with subtle warmth */
+    --card: 0 0% 100%;
+    --card-foreground: 152 30% 15%;
+    
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 152 30% 15%;
+    
+    /* Muted - Soft sage */
+    --muted: 150 15% 92%;
+    --muted-foreground: 152 15% 40%;
+    
+    /* Accent - Light gold */
+    --accent: 43 60% 90%;
+    --accent-foreground: 152 80% 22%;
+    
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Border */
+    --border: 150 20% 88%;
+    --input: 150 20% 88%;
+    --ring: 152 80% 22%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom tokens */
+    --gold: 43 74% 52%;
+    --gold-light: 43 60% 70%;
+    --emerald-dark: 152 80% 15%;
+    --emerald-light: 152 40% 85%;
+    --cream: 40 30% 96%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(152 80% 22%) 0%, hsl(152 60% 30%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 52%) 0%, hsl(43 74% 62%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(152 80% 15% / 0.9) 0%, hsl(152 80% 22% / 0.7) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(152 30% 15% / 0.08);
+    --shadow-card: 0 8px 30px hsl(152 30% 15% / 0.1);
+    --shadow-gold: 0 4px 20px hsl(43 74% 52% / 0.3);
+    
+    /* Sidebar */
+    --sidebar-background: 152 80% 22%;
+    --sidebar-foreground: 45 100% 97%;
+    --sidebar-primary: 43 74% 52%;
+    --sidebar-primary-foreground: 152 80% 12%;
+    --sidebar-accent: 152 60% 30%;
+    --sidebar-accent-foreground: 45 100% 97%;
+    --sidebar-border: 152 60% 30%;
+    --sidebar-ring: 43 74% 52%;
+  }
+
+  .dark {
+    --background: 152 30% 8%;
+    --foreground: 45 20% 95%;
+    
+    --card: 152 25% 12%;
+    --card-foreground: 45 20% 95%;
+    
+    --popover: 152 25% 12%;
+    --popover-foreground: 45 20% 95%;
+    
+    --primary: 43 74% 52%;
+    --primary-foreground: 152 80% 12%;
+    
+    --secondary: 152 40% 25%;
+    --secondary-foreground: 45 20% 95%;
+    
+    --muted: 152 25% 18%;
+    --muted-foreground: 150 15% 65%;
+    
+    --accent: 152 40% 20%;
+    --accent-foreground: 45 20% 95%;
+    
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 152 25% 20%;
+    --input: 152 25% 20%;
+    --ring: 43 74% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  /* RTL Support */
+  [dir="rtl"] {
+    font-family: 'Amiri', 'Inter', serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  /* Islamic geometric pattern overlay */
+  .islamic-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30L30 0z' fill='none' stroke='%23D4AF37' stroke-opacity='0.1' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 30px 30px;
+  }
+  
+  /* Gold accent underline */
+  .gold-underline {
+    @apply relative;
+  }
+  
+  .gold-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-16 h-1 bg-secondary rounded-full;
+  }
+  
+  /* Hero overlay gradient */
+  .hero-overlay {
+    background: var(--gradient-hero);
+  }
+  
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+  
+  .card-hover:hover {
+    @apply -translate-y-2;
+    box-shadow: var(--shadow-card);
+  }
+  
+  /* Stat counter animation */
+  .stat-number {
+    @apply font-display text-5xl font-bold text-secondary;
+    text-shadow: 0 2px 10px hsl(43 74% 52% / 0.3);
+  }
+  
+  /* Section divider */
+  .section-divider {
+    @apply w-24 h-1 bg-secondary mx-auto rounded-full;
+  }
+  
+  /* Link hover animation */
+  .link-animated {
+    @apply relative inline-block;
+  }
+  
+  .link-animated::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300;
+  }
+  
+  .link-animated:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-gold);
+  }
+  
+  .bg-gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.5s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, hsl(43 74% 52% / 0.3) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Staggered animation delays */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Reduced motion support for pulse-gold animation */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-gold {
+    animation: none !important;
+  }
+}
+
+/* ============================= */
+/* Facility Section */
+/* ============================= */
+
+.facility-section {
+  width: 100%;
+  background: #f8faf9;
+  padding: 80px 20px;
+}
+
+.facility-container {
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+.facility-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0b3d2e;
+  margin-bottom: 15px;
+}
+
+.facility-subtitle {
+  font-size: 1rem;
+  color: #444;
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.7;
+  margin-bottom: 40px;
+}
+
+.facility-image-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.facility-image {
+  width: 100%;
+  max-width: 950px;
+  border-radius: 18px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.facility-image:hover {
+  transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+  .facility-title {
+    font-size: 1.6rem;
+  }
+
+  .facility-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .facility-section {
+    padding: 60px 15px;
+  }
+}

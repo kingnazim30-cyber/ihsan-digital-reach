@@ -1,0 +1,47 @@
+{
+  "name": "ihsan-digital-reach-server",
+  "version": "1.0.0",
+  "description": "Backend server for Ihsan Digital Reach",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prisma": "prisma",
+    "migrate": "prisma migrate dev",
+    "generate": "prisma generate",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "db:export:local": "ts-node scripts/db-export.ts",
+    "db:import:local": "ts-node scripts/db-import-local.ts",
+    "db:import:railway": "ts-node scripts/db-import-railway.ts",
+    "db:test:local": "ts-node scripts/db-test-local.ts",
+    "db:test:railway": "ts-node scripts/db-test-railway.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^5.20.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.17.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/multer": "^1.4.11",
+    "@types/node": "^22.10.2",
+    "prisma": "^5.20.0",
+    "sharp": "^0.34.5",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.6.3"
+  }
+}
