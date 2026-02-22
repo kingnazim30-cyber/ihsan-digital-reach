@@ -104,8 +104,8 @@ Before you begin, ensure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd ihsan-digital-reach-main
+git clone https://github.com/kingnazim30-cyber/ihsan-digital-reach.git
+cd ihsan-digital-reach
 ```
 
 ### 2. Database Setup
@@ -134,13 +134,13 @@ cp .env.example .env
 ### 4. Frontend Setup
 
 ```bash
-# Navigate back to root directory
-cd ..
+# Navigate to frontend directory
+cd ../frontend
 
 # Install dependencies
 npm install
 
-# Copy environment file
+# Copy environment file (if exists)
 cp .env.example .env
 
 # Edit .env file with your configuration
@@ -183,7 +183,7 @@ ADMIN_PASSWORD="change-this-password"
 ADMIN_NAME="Administrator"
 ```
 
-### Frontend Environment Variables (`.env`)
+### Frontend Environment Variables (`frontend/.env`)
 
 ```env
 VITE_API_URL=http://localhost:5000/api
@@ -335,6 +335,7 @@ Backend will run on `http://localhost:5000`
 
 **Terminal 2 - Frontend:**
 ```bash
+cd frontend
 npm run dev
 ```
 Frontend will run on `http://localhost:8080`
@@ -415,57 +416,38 @@ Content-Type: application/json
 ## 📁 Project Structure
 
 ```
-ihsan-digital-reach-main/
-├── public/                 # Static assets
-│   ├── favicon.svg        # Site favicon
-│   ├── logo.svg          # Institution logo
-│   └── site.webmanifest   # PWA manifest
+ihsan-digital-reach/
+├── frontend/              # Frontend application
+│   ├── public/           # Static assets
+│   ├── src/              # Source code
+│   │   ├── components/   # React components
+│   │   │   ├── admin/   # Admin components
+│   │   │   ├── layout/  # Layout components
+│   │   │   └── ui/      # UI components (shadcn)
+│   │   ├── contexts/    # React contexts
+│   │   ├── hooks/       # Custom hooks
+│   │   ├── lib/         # Utilities
+│   │   ├── pages/       # Page components
+│   │   └── main.tsx     # Application entry point
+│   ├── index.html       # HTML template
+│   ├── vite.config.ts  # Vite configuration
+│   └── package.json     # Frontend dependencies
 │
-├── server/                # Backend application
+├── server/              # Backend application
 │   ├── src/
-│   │   ├── controllers/   # Route controllers
-│   │   ├── middleware/    # Express middleware
-│   │   │   ├── auth.ts   # JWT authentication
-│   │   │   └── admin.ts  # Admin authorization
-│   │   ├── routes/        # API routes
-│   │   ├── utils/         # Utilities
-│   │   │   ├── validate.ts  # Zod schemas
-│   │   │   └── jwt.ts    # JWT helpers
-│   │   ├── app.ts        # Express app setup
-│   │   └── index.ts      # Server entry point
+│   │   ├── controllers/ # Route controllers
+│   │   ├── middleware/   # Express middleware
+│   │   ├── routes/       # API routes
+│   │   ├── utils/        # Utilities
+│   │   ├── app.ts       # Express app setup
+│   │   └── index.ts     # Server entry point
 │   ├── prisma/
 │   │   ├── schema.prisma # Database schema
 │   │   └── migrations/   # Database migrations
-│   ├── uploads/          # Uploaded files
-│   │   ├── gallery/      # Gallery images
-│   │   └── staff/        # Staff photos
+│   ├── uploads/         # Uploaded files
 │   └── package.json
 │
-├── src/                   # Frontend application
-│   ├── components/       # React components
-│   │   ├── admin/       # Admin components
-│   │   ├── layout/      # Layout components
-│   │   └── ui/          # UI components (shadcn)
-│   ├── contexts/        # React contexts
-│   │   └── LanguageContext.tsx
-│   ├── hooks/           # Custom hooks
-│   ├── lib/             # Utilities
-│   │   ├── api.ts       # API client
-│   │   └── auth.ts      # Auth helpers
-│   ├── pages/           # Page components
-│   │   ├── admin/      # Admin pages
-│   │   ├── About.tsx
-│   │   ├── Gallery.tsx
-│   │   ├── Home.tsx
-│   │   └── ...
-│   ├── config/          # Configuration files
-│   └── main.tsx         # Application entry point
-│
-├── index.html           # HTML template
-├── vite.config.ts      # Vite configuration
-├── tailwind.config.ts  # Tailwind CSS configuration
-├── tsconfig.json       # TypeScript configuration
-└── package.json        # Frontend dependencies
+└── README.md           # This file
 ```
 
 ## 🔒 Security
@@ -558,6 +540,7 @@ npm start
 
 **Frontend:**
 ```bash
+cd frontend
 npm run build
 # Output will be in /dist directory
 ```
